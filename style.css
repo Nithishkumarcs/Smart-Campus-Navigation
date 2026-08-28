@@ -1,0 +1,1781 @@
+/* ─── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy:    #0D1B2A;
+  --blue:    #1A56DB;
+  --blue-lt: #EBF3FF;
+  --teal:    #0EA5B5;
+  --green:   #10B981;
+  --amber:   #F59E0B;
+  --red:     #EF4444;
+  --gray-50: #F8FAFC;
+  --gray-100:#F1F5F9;
+  --gray-200:#E2E8F0;
+  --gray-400:#94A3B8;
+  --gray-600:#475569;
+  --gray-700:#334155;
+  --gray-900:#0F172A;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm:
+    0 1px 3px rgba(0,0,0,.08),
+    0 1px 2px rgba(0,0,0,.05);
+
+  --shadow-md:
+    0 4px 16px rgba(0,0,0,.10);
+
+  --shadow-lg:
+    0 12px 40px rgba(13,27,42,.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  background: var(--gray-50);
+  color: var(--gray-900);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ─── Layout ────────────────────────────────────────────── */
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ─── Header ────────────────────────────────────────────── */
+
+.header {
+  background:
+    linear-gradient(
+      135deg,
+      var(--navy) 0%,
+      #162440 100%
+    );
+
+  padding: 0;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 100;
+
+  box-shadow:
+    0 2px 12px rgba(0,0,0,.25);
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo {
+  width: 38px;
+  height: 38px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--blue),
+      var(--teal)
+    );
+
+  border-radius: var(--radius-sm);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: #fff;
+  font-size: 22px;
+}
+
+.header-text h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .3px;
+}
+
+.header-text p {
+  font-size: .72rem;
+  color: #94A3B8;
+  margin-top: 1px;
+}
+
+
+/* ─── Back Button ───────────────────────────────────────── */
+
+.header-back {
+  margin-left: auto;
+
+  background:
+    rgba(255,255,255,.1);
+
+  border:
+    1px solid rgba(255,255,255,.18);
+
+  color: #fff;
+
+  border-radius:
+    var(--radius-sm);
+
+  padding:
+    6px 14px;
+
+  font-size: .8rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  transition:
+    background .2s;
+}
+
+.header-back:hover {
+  background:
+    rgba(255,255,255,.18);
+}
+
+
+/* ─── Hero ──────────────────────────────────────────────── */
+
+.hero {
+  background:
+    linear-gradient(
+      160deg,
+      var(--navy) 0%,
+      #1A3156 55%,
+      #1A56DB 100%
+    );
+
+  padding:
+    44px 20px 56px;
+
+  text-align: center;
+
+  position: relative;
+
+  /*
+    IMPORTANT:
+    Search suggestions hero-க்கு வெளியே வந்தாலும்
+    hide ஆகாமல் இருக்க visible.
+  */
+  overflow: visible;
+
+  /*
+    Main content-க்கு மேலே search dropdown
+    display ஆக உதவும்.
+  */
+  z-index: 10;
+}
+
+.hero::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 70% 50%
+      at 50% 120%,
+      rgba(14,165,181,.25) 0%,
+      transparent 70%
+    );
+
+  /*
+    Decorative layer search box interaction-ஐ
+    block செய்யக்கூடாது.
+  */
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+
+  /*
+    Search wrapper-க்கு stacking context
+    சரியாக கிடைக்கிறது.
+  */
+  z-index: 20;
+
+  max-width: 600px;
+
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  background:
+    rgba(26,86,219,.25);
+
+  border:
+    1px solid rgba(26,86,219,.4);
+
+  color: #93C5FD;
+
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+
+  padding:
+    5px 14px;
+
+  border-radius: 100px;
+
+  margin-bottom: 16px;
+}
+
+.hero h2 {
+  font-size:
+    clamp(1.7rem, 5vw, 2.4rem);
+
+  font-weight: 800;
+
+  color: #fff;
+
+  line-height: 1.18;
+
+  letter-spacing: -.5px;
+
+  margin-bottom: 10px;
+}
+
+.hero h2 span {
+  background:
+    linear-gradient(
+      90deg,
+      #38BDF8,
+      #818CF8
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: #94A3B8;
+
+  font-size: .95rem;
+
+  line-height: 1.6;
+
+  margin-bottom: 28px;
+}
+
+
+/* ─── Search Box ────────────────────────────────────────── */
+
+/*
+  ORIGINAL SEARCH BOX SIZE/DESIGN RESTORED.
+  Only stacking behaviour is added.
+*/
+
+.search-wrapper {
+  position: relative;
+
+  max-width: 560px;
+
+  margin: 0 auto;
+
+  /*
+    Suggestions always stay above categories.
+  */
+  z-index: 1000;
+}
+
+.search-input-row {
+  display: flex;
+
+  align-items: center;
+
+  background: #fff;
+
+  border-radius:
+    var(--radius-md);
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,.22),
+    0 0 0 1px rgba(26,86,219,.12);
+
+  overflow: hidden;
+
+  transition:
+    box-shadow .2s;
+
+  /*
+    Keep actual input above dropdown/background.
+  */
+  position: relative;
+
+  z-index: 1002;
+}
+
+.search-input-row:focus-within {
+  box-shadow:
+    0 8px 32px rgba(0,0,0,.22),
+    0 0 0 2px var(--blue);
+}
+
+.search-icon {
+  padding:
+    0 14px;
+
+  color:
+    var(--gray-400);
+
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+.search-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.search-input {
+  flex: 1;
+
+  border: none;
+
+  outline: none;
+
+  font-size: .97rem;
+
+  padding:
+    15px 0;
+
+  color:
+    var(--gray-900);
+
+  background:
+    transparent;
+
+  font-family:
+    inherit;
+
+  min-width: 0;
+}
+
+.search-input::placeholder {
+  color:
+    var(--gray-400);
+}
+
+.search-clear {
+  padding:
+    10px 16px;
+
+  background: none;
+
+  border: none;
+
+  cursor: pointer;
+
+  color:
+    var(--gray-400);
+
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  transition:
+    color .15s;
+}
+
+.search-clear:hover {
+  color:
+    var(--gray-700);
+}
+
+.search-clear svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* ─── Suggestions Dropdown ──────────────────────────────── */
+
+.suggestions-list {
+  position: absolute;
+
+  top:
+    calc(100% + 6px);
+
+  left: 0;
+
+  right: 0;
+
+  background: #fff;
+
+  border-radius:
+    var(--radius-md);
+
+  box-shadow:
+    var(--shadow-lg);
+
+  border:
+    1px solid var(--gray-200);
+
+  /*
+    IMPORTANT FIX:
+    Search result dropdown above Quick Categories.
+  */
+  z-index: 1001;
+
+  /*
+    Multiple suggestions visible.
+    More results can be scrolled.
+  */
+  max-height: 320px;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+}
+
+.suggestion-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding:
+    12px 16px;
+
+  cursor: pointer;
+
+  border: none;
+
+  border-bottom:
+    1px solid var(--gray-100);
+
+  width: 100%;
+
+  background: #fff;
+
+  font-family: inherit;
+
+  text-align: left;
+
+  transition:
+    background .15s;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item:focus {
+  background:
+    var(--blue-lt);
+
+  outline: none;
+}
+
+.sugg-icon {
+  width: 34px;
+
+  height: 34px;
+
+  background:
+    var(--blue-lt);
+
+  border-radius:
+    var(--radius-sm);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color:
+    var(--blue);
+}
+
+.sugg-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sugg-room {
+  font-size: .75rem;
+
+  font-weight: 700;
+
+  color:
+    var(--blue);
+
+  letter-spacing: .3px;
+
+  text-transform: uppercase;
+}
+
+.sugg-name {
+  font-size: .875rem;
+
+  color:
+    var(--gray-700);
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.sugg-floor {
+  margin-left: auto;
+
+  font-size: .72rem;
+
+  background:
+    var(--gray-100);
+
+  color:
+    var(--gray-600);
+
+  padding:
+    3px 8px;
+
+  border-radius: 100px;
+
+  white-space: nowrap;
+
+  flex-shrink: 0;
+}
+
+.sugg-no-results {
+  padding:
+    20px 16px;
+
+  text-align: center;
+
+  color:
+    var(--gray-400);
+
+  font-size: .875rem;
+}
+
+
+/* ─── Main Content ──────────────────────────────────────── */
+
+.main {
+  flex: 1;
+
+  max-width: 720px;
+
+  margin: 0 auto;
+
+  width: 100%;
+
+  padding:
+    0 16px 40px;
+
+  /*
+    Must stay below search suggestions.
+  */
+  position: relative;
+
+  z-index: 1;
+}
+
+
+/* ─── Quick Categories ──────────────────────────────────── */
+
+.categories {
+  padding:
+    28px 0 4px;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+.categories-label {
+  font-size: .78rem;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: .7px;
+
+  color:
+    var(--gray-400);
+
+  margin-bottom: 12px;
+}
+
+.categories-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .categories-grid {
+    grid-template-columns:
+      repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 600px) {
+  .categories-grid {
+    grid-template-columns:
+      repeat(5, 1fr);
+  }
+}
+
+.cat-btn {
+  background: #fff;
+
+  border:
+    1px solid var(--gray-200);
+
+  border-radius:
+    var(--radius-md);
+
+  padding:
+    14px 8px 12px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 7px;
+
+  transition:
+    all .2s;
+
+  font-family: inherit;
+
+  text-align: center;
+}
+
+.cat-btn:hover {
+  border-color:
+    var(--blue);
+
+  box-shadow:
+    0 0 0 3px rgba(26,86,219,.1);
+
+  transform:
+    translateY(-1px);
+}
+
+.cat-btn:active {
+  transform:
+    translateY(0);
+}
+
+.cat-btn-icon {
+  width: 38px;
+
+  height: 38px;
+
+  border-radius:
+    var(--radius-sm);
+
+  background:
+    var(--blue-lt);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 19px;
+}
+
+.cat-btn span {
+  font-size: .72rem;
+
+  font-weight: 600;
+
+  color:
+    var(--gray-700);
+
+  line-height: 1.3;
+}
+
+
+/* ─── Search Results ────────────────────────────────────── */
+
+.results-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding:
+    20px 0 16px;
+
+  border-bottom:
+    1px solid var(--gray-200);
+
+  margin-bottom: 16px;
+}
+
+.results-title {
+  font-size: .95rem;
+
+  font-weight: 600;
+
+  color:
+    var(--gray-700);
+}
+
+.results-count {
+  font-size: .78rem;
+
+  background:
+    var(--blue-lt);
+
+  color:
+    var(--blue);
+
+  padding:
+    3px 10px;
+
+  border-radius: 100px;
+
+  font-weight: 700;
+}
+/* ─── Location Card ─────────────────────────────────────── */
+
+.location-card {
+  background: #fff;
+
+  border-radius:
+    var(--radius-lg);
+
+  border:
+    1px solid var(--gray-200);
+
+  overflow: hidden;
+
+  margin-bottom: 12px;
+
+  box-shadow:
+    var(--shadow-sm);
+
+  cursor: pointer;
+
+  transition:
+    all .2s;
+
+  display: flex;
+
+  align-items: stretch;
+
+  text-align: left;
+
+  font-family: inherit;
+
+  width: 100%;
+}
+
+.location-card:hover {
+  box-shadow:
+    var(--shadow-md);
+
+  border-color:
+    var(--blue);
+
+  transform:
+    translateY(-1px);
+}
+
+.location-card:active {
+  transform:
+    translateY(0);
+}
+
+.card-accent {
+  width: 5px;
+
+  flex-shrink: 0;
+}
+
+.card-body {
+  padding: 16px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+.card-room {
+  font-size: .75rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: .5px;
+
+  margin-bottom: 3px;
+
+  color:
+    var(--blue);
+}
+
+.card-name {
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  color:
+    var(--gray-900);
+
+  line-height: 1.3;
+
+  word-break: break-word;
+
+  margin-bottom: 10px;
+}
+
+.card-meta {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+.meta-pill {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  font-size: .75rem;
+
+  background:
+    var(--gray-100);
+
+  color:
+    var(--gray-600);
+
+  padding:
+    4px 10px;
+
+  border-radius: 100px;
+
+  font-weight: 500;
+}
+
+.card-chevron {
+  display: flex;
+
+  align-items: center;
+
+  padding:
+    0 16px 0 0;
+
+  color:
+    var(--gray-400);
+
+  flex-shrink: 0;
+
+  font-size: 22px;
+}
+
+
+/* ─── Floor Colors ──────────────────────────────────────── */
+
+.accent-ground {
+  background:
+    var(--green);
+}
+
+.accent-first {
+  background:
+    var(--blue);
+}
+
+.accent-second {
+  background:
+    var(--amber);
+}
+
+.accent-third {
+  background:
+    #8B5CF6;
+}
+
+
+/* ─── Navigation Detail Page ────────────────────────────── */
+
+.nav-page {
+  padding-top: 20px;
+}
+
+.destination-banner {
+  background:
+    linear-gradient(
+      135deg,
+      var(--navy) 0%,
+      #1A3156 100%
+    );
+
+  border-radius:
+    var(--radius-lg);
+
+  padding: 24px;
+
+  margin-bottom: 20px;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.destination-banner::after {
+  content: '';
+
+  position: absolute;
+
+  right: -20px;
+
+  top: -20px;
+
+  width: 120px;
+
+  height: 120px;
+
+  background:
+    rgba(255,255,255,.04);
+
+  border-radius: 50%;
+}
+
+.dest-eyebrow {
+  font-size: .7rem;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  color: #64748B;
+
+  margin-bottom: 6px;
+}
+
+.dest-name {
+  font-size: 1.5rem;
+
+  font-weight: 800;
+
+  color: #fff;
+
+  line-height: 1.2;
+
+  margin-bottom: 14px;
+
+  word-break: break-word;
+}
+
+.dest-room-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  background:
+    rgba(26,86,219,.35);
+
+  border:
+    1px solid rgba(99,149,255,.3);
+
+  border-radius: 100px;
+
+  padding:
+    6px 14px;
+
+  font-size: .85rem;
+
+  font-weight: 700;
+
+  color: #93C5FD;
+}
+
+
+/* ─── Information Grid ──────────────────────────────────── */
+
+.info-grid {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+.info-card {
+  background: #fff;
+
+  border-radius:
+    var(--radius-md);
+
+  border:
+    1px solid var(--gray-200);
+
+  padding: 14px;
+
+  box-shadow:
+    var(--shadow-sm);
+}
+
+.info-card-label {
+  font-size: .7rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: .6px;
+
+  color:
+    var(--gray-400);
+
+  margin-bottom: 5px;
+}
+
+.info-card-value {
+  font-size: .95rem;
+
+  font-weight: 700;
+
+  color:
+    var(--gray-900);
+}
+
+
+/* ─── Navigation Steps ──────────────────────────────────── */
+
+.nav-steps-section {
+  background: #fff;
+
+  border-radius:
+    var(--radius-lg);
+
+  border:
+    1px solid var(--gray-200);
+
+  padding: 20px;
+
+  margin-bottom: 20px;
+
+  box-shadow:
+    var(--shadow-sm);
+}
+
+.nav-steps-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+
+  color:
+    var(--blue);
+}
+
+.nav-steps-title {
+  font-size: .95rem;
+
+  font-weight: 700;
+
+  color:
+    var(--gray-900);
+}
+
+.steps-timeline {
+  position: relative;
+}
+
+.step-row {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 0;
+}
+
+.step-spine {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+}
+
+.step-dot {
+  width: 32px;
+
+  height: 32px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  font-size: .75rem;
+
+  font-weight: 700;
+
+  z-index: 1;
+}
+
+.step-dot.start {
+  background:
+    var(--blue);
+
+  color: #fff;
+}
+
+.step-dot.mid {
+  background:
+    var(--gray-100);
+
+  color:
+    var(--gray-600);
+
+  border:
+    2px solid var(--gray-200);
+}
+
+.step-dot.end {
+  background:
+    var(--green);
+
+  color: #fff;
+}
+
+.step-line {
+  width: 2px;
+
+  flex: 1;
+
+  min-height: 24px;
+
+  background:
+    var(--gray-200);
+}
+
+.step-content {
+  flex: 1;
+
+  padding:
+    4px 0 24px 12px;
+}
+
+.step-text {
+  font-size: .9rem;
+
+  font-weight: 600;
+
+  color:
+    var(--gray-700);
+
+  line-height: 1.4;
+}
+
+.step-text.start-text {
+  color:
+    var(--blue);
+
+  font-weight: 700;
+}
+
+.step-text.end-text {
+  color:
+    var(--green);
+
+  font-weight: 700;
+}
+
+.step-sub {
+  font-size: .78rem;
+
+  color:
+    var(--gray-400);
+
+  margin-top: 3px;
+}
+
+
+/* ─── No Results ────────────────────────────────────────── */
+
+.no-results {
+  text-align: center;
+
+  padding:
+    48px 20px;
+}
+
+.no-results h3 {
+  font-size: 1.1rem;
+
+  font-weight: 700;
+
+  color:
+    var(--gray-700);
+
+  margin-bottom: 8px;
+}
+
+.no-results p {
+  font-size: .88rem;
+
+  color:
+    var(--gray-400);
+
+  line-height: 1.6;
+
+  max-width: 300px;
+
+  margin: 0 auto;
+}
+
+
+/* ─── QR / Share Section ────────────────────────────────── */
+
+.qr-section {
+  background: #fff;
+
+  border-radius:
+    var(--radius-lg);
+
+  border:
+    1px solid var(--gray-200);
+
+  padding: 22px;
+
+  margin-top: 28px;
+
+  text-align: center;
+
+  box-shadow:
+    var(--shadow-sm);
+}
+
+.qr-title {
+  font-size: .9rem;
+
+  font-weight: 700;
+
+  color:
+    var(--gray-700);
+
+  margin-bottom: 6px;
+}
+
+.qr-sub {
+  font-size: .8rem;
+
+  color:
+    var(--gray-400);
+
+  margin-bottom: 16px;
+}
+
+.qr-url {
+  font-size: .78rem;
+
+  color:
+    var(--blue);
+
+  word-break: break-all;
+
+  background:
+    var(--blue-lt);
+
+  border-radius:
+    var(--radius-sm);
+
+  padding:
+    8px 12px;
+
+  margin-bottom: 12px;
+}
+
+.qr-btn {
+  background:
+    var(--blue);
+
+  color: #fff;
+
+  border: none;
+
+  border-radius:
+    var(--radius-sm);
+
+  padding:
+    10px 22px;
+
+  font-size: .85rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  transition:
+    background .2s;
+}
+
+.qr-btn:hover {
+  background:
+    #1447C4;
+}
+
+
+/* ─── Footer ────────────────────────────────────────────── */
+
+.footer {
+  background:
+    var(--navy);
+
+  padding:
+    18px 20px;
+
+  text-align: center;
+
+  margin-top: auto;
+}
+
+.footer p {
+  font-size: .75rem;
+
+  color: #475569;
+}
+
+
+/* ─── Hidden Elements ───────────────────────────────────── */
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ─── Animations ────────────────────────────────────────── */
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+.fade-up {
+  animation:
+    fadeUp .28s ease forwards;
+}
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation:
+    fadeIn .2s ease forwards;
+}
+
+
+/* ─── Mobile Optimization ───────────────────────────────── */
+
+@media (max-width: 420px) {
+
+  .header-inner {
+    padding:
+      12px 14px;
+  }
+
+  .header-logo {
+    width: 36px;
+
+    height: 36px;
+  }
+
+  .header-text h1 {
+    font-size: .9rem;
+  }
+
+  .header-text p {
+    font-size: .67rem;
+  }
+
+  .header-back {
+    padding:
+      6px 10px;
+
+    font-size: .75rem;
+  }
+
+  .hero {
+    padding:
+      36px 16px 46px;
+  }
+
+  .main {
+    padding:
+      0 12px 32px;
+  }
+
+  .destination-banner {
+    padding: 20px;
+  }
+
+  .dest-name {
+    font-size: 1.3rem;
+  }
+}
+/* ─────────────────────────────────────────────
+   VOICE SEARCH / MICROPHONE BUTTON
+   Only for the new mic button in search box
+───────────────────────────────────────────── */
+
+.voice-search-btn {
+  background: none;
+
+  border: none;
+
+  outline: none;
+
+  cursor: pointer;
+
+  color:
+    var(--gray-400);
+
+  padding:
+    10px 8px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  font-size: 19px;
+
+  line-height: 1;
+
+  transition:
+    color .15s,
+    transform .15s,
+    background .15s;
+}
+
+
+/* ─── Mic Hover ─────────────────────────────── */
+
+.voice-search-btn:hover {
+  color:
+    var(--blue);
+}
+
+
+/* ─── Mic Press ─────────────────────────────── */
+
+.voice-search-btn:active {
+  transform:
+    scale(.90);
+}
+
+
+/* ─── Keyboard Focus ────────────────────────── */
+
+.voice-search-btn:focus-visible {
+  outline:
+    2px solid var(--blue);
+
+  outline-offset:
+    -2px;
+
+  border-radius:
+    var(--radius-sm);
+}
+
+
+/* ─────────────────────────────────────────────
+   MICROPHONE LISTENING STATE
+
+   voice.js adds:
+   class="listening"
+
+   when microphone is active.
+───────────────────────────────────────────── */
+
+.voice-search-btn.listening {
+  color:
+    var(--red);
+
+  background:
+    rgba(239,68,68,.08);
+
+  border-radius:
+    50%;
+
+  animation:
+    micPulse 1s ease-in-out infinite;
+}
+
+
+/* ─── Microphone Pulse Animation ────────────── */
+
+@keyframes micPulse {
+
+  0% {
+    transform:
+      scale(1);
+  }
+
+  50% {
+    transform:
+      scale(1.15);
+  }
+
+  100% {
+    transform:
+      scale(1);
+  }
+
+}
+
+
+/* ─── Mobile Mic Optimization ──────────────── */
+
+@media (max-width: 420px) {
+
+  .voice-search-btn {
+    padding:
+      10px 7px;
+
+    font-size:
+      18px;
+  }
+
+}
+/* ─── Clean Google-Style Voice Search Microphone ───────── */
+
+.voice-search-btn {
+  width: 46px;
+  height: 46px;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+
+  color: #5f6368;
+
+  border-radius: 50%;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+
+/* Google-style microphone SVG */
+
+.voice-mic-icon {
+  width: 24px;
+  height: 24px;
+
+  display: block;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  pointer-events: none;
+}
+
+
+/* Mouse hover */
+
+.voice-search-btn:hover {
+  color: #1A73E8;
+
+  background:
+    rgba(26,115,232,0.08);
+}
+
+
+/* Button press */
+
+.voice-search-btn:active {
+  transform: scale(0.92);
+}
+
+
+/* Keyboard focus */
+
+.voice-search-btn:focus-visible {
+  outline: 2px solid #1A73E8;
+  outline-offset: -2px;
+}
+
+
+/* ─── MICROPHONE LISTENING STATE ─────────────────────── */
+
+.voice-search-btn.listening {
+  color: #EA4335;
+
+  background:
+    rgba(234,67,53,0.10);
+
+  animation:
+    micPulse 1s ease-in-out infinite;
+}
+
+
+/* Mic pulse */
+
+@keyframes micPulse {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 420px) {
+
+  .voice-search-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .voice-mic-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+}

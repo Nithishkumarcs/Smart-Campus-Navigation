@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Smart Campus Navigation</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div id="root">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+
+      <div class="header-inner">
+
+        <div class="header-logo">
+          ⌖
+        </div>
+
+        <div class="header-text">
+          <h1>Smart Campus Navigation</h1>
+          <p>Find your destination quickly</p>
+        </div>
+
+        <!-- BACK BUTTON -->
+        <button
+          id="backBtn"
+          class="header-back"
+          type="button"
+          hidden
+        >
+          ← Back
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section id="hero" class="hero">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          Campus Directory
+        </div>
+
+        <h2>
+          Where do you want to
+          <span>go?</span>
+        </h2>
+
+        <p>
+          Search by room number, department,
+          laboratory or facility.
+        </p>
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <div class="search-wrapper">
+
+          <div class="search-input-row">
+
+            <!-- SEARCH ICON -->
+
+            <div class="search-icon">
+              ⌕
+            </div>
+
+
+            <!-- SEARCH INPUT -->
+
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search room or department..."
+              autocomplete="off"
+            />
+
+
+            <!-- ================= VOICE SEARCH ================= -->
+
+            <button
+              id="voiceSearchBtn"
+              class="voice-search-btn"
+              type="button"
+              aria-label="Search using voice"
+              title="Search by voice"
+            >
+
+              <!-- GOOGLE-STYLE MICROPHONE ICON -->
+
+              <svg
+                class="voice-mic-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+
+                <!-- MICROPHONE BODY -->
+
+                <path
+                  d="
+                    M12 14
+                    C13.66 14 15 12.66 15 11
+                    V5
+                    C15 3.34 13.66 2 12 2
+                    C10.34 2 9 3.34 9 5
+                    V11
+                    C9 12.66 10.34 14 12 14
+                  "
+                />
+
+                <!-- MICROPHONE OUTER CURVE -->
+
+                <path
+                  d="
+                    M6 10
+                    V11
+                    C6 14.31 8.69 17 12 17
+                    C15.31 17 18 14.31 18 11
+                    V10
+                  "
+                />
+
+                <!-- MICROPHONE STEM -->
+
+                <path
+                  d="M12 17 V21"
+                />
+
+                <!-- MICROPHONE BASE -->
+
+                <path
+                  d="M9 21 H15"
+                />
+
+              </svg>
+
+            </button>
+
+
+            <!-- CLEAR SEARCH -->
+
+            <button
+              id="clearSearch"
+              class="search-clear"
+              type="button"
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+
+          </div>
+
+
+          <!-- ================= SEARCH SUGGESTIONS ================= -->
+
+          <div
+            id="suggestions"
+            class="suggestions-list"
+            hidden
+          >
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+      <!-- ================= HOME PAGE ================= -->
+
+      <section id="homeView">
+
+        <div class="categories">
+
+          <div class="categories-label">
+            Quick categories
+          </div>
+
+          <div
+            id="categoryGrid"
+            class="categories-grid"
+          >
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= SEARCH RESULTS ================= -->
+
+      <section
+        id="resultsView"
+        hidden
+      >
+
+        <div class="results-header">
+
+          <div
+            id="resultsTitle"
+            class="results-title"
+          >
+            Search results
+          </div>
+
+          <div
+            id="resultsCount"
+            class="results-count"
+          >
+            0
+          </div>
+
+        </div>
+
+
+        <div id="resultsList">
+        </div>
+
+      </section>
+
+
+      <!-- ================= DESTINATION PAGE ================= -->
+
+      <section
+        id="detailView"
+        class="nav-page"
+        hidden
+      >
+
+
+        <!-- DESTINATION -->
+
+        <div
+          id="destinationBanner"
+          class="destination-banner"
+        >
+        </div>
+
+
+        <!-- ROOM INFORMATION -->
+
+        <div
+          id="infoGrid"
+          class="info-grid"
+        >
+        </div>
+
+
+        <!-- ================= NAVIGATION STEPS ================= -->
+
+        <section class="nav-steps-section">
+
+          <div class="nav-steps-header">
+
+            <span>
+              ➜
+            </span>
+
+            <div class="nav-steps-title">
+              Navigation Steps
+            </div>
+
+          </div>
+
+
+          <div
+            id="stepsTimeline"
+            class="steps-timeline"
+          >
+          </div>
+
+        </section>
+
+
+        <!-- ================= QR / SHARE ================= -->
+
+        <section class="qr-section">
+
+          <div class="qr-title">
+            Share this destination
+          </div>
+
+          <div class="qr-sub">
+            Use this link to open the same room.
+          </div>
+
+
+          <div
+            id="qrUrl"
+            class="qr-url"
+          >
+          </div>
+
+
+          <button
+            id="copyLinkBtn"
+            class="qr-btn"
+            type="button"
+          >
+            Copy Link
+          </button>
+
+        </section>
+
+
+      </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+      <p>
+        Smart Campus Navigation
+      </p>
+
+    </footer>
+
+
+  </div>
+
+
+  <!-- ================= JAVASCRIPT FILES ================= -->
+
+  <script src="data.js"></script>
+
+  <script src="search.js"></script>
+
+  <script src="navigation.js"></script>
+
+  <script src="qr.js"></script>
+
+  <script src="app.js"></script>
+
+  <!-- VOICE SEARCH -->
+  <script src="voice.js"></script>
+
+
+</body>
+</html>
